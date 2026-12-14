@@ -46,6 +46,7 @@ def build_docx(paths):
     run(['pandoc', tex.name, '--resource-path=.', f'--output={docx.name}'],
         cwd=stage, what='pandoc (LaTeX to Word)')
     styles(docx)
+    paths.docx_output.parent.mkdir(parents=True, exist_ok=True)
     os.replace(docx, paths.docx_output)
     log(f'Created {paths.docx_output}')
 

@@ -29,10 +29,12 @@ def build_pdf(paths, engine, strict=False):
         if passes >= 2 and not RERUN.search(text):
             break
     report_warnings(text, logfile, strict)
-    # Replace the published copy in one step, so a reader never finds half a PDF.
-    temporary = paths.pdf_output.with_suffix('.pdf.tmp')
-    shutil.copy2(paths.tex.with_suffix('.pdf'), temporary)
-    os.replace(temporary, paths.pdf_output)
+    # The PDF is compiled in build/latex/, beside its .tex, and stays there.
+    compiled = paths.tex.with_suffix('.pdf')
+    if compiled != paths.pdf_output:
+        temporary = paths.pdf_output.with_suffix('.pdf.tmp')
+        shutil.copy2(compiled, temporary)
+        os.replace(temporary, paths.pdf_output)
     log(f'Created {paths.pdf_output} ({passes} passes)')
 
 

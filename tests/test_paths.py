@@ -54,7 +54,7 @@ def test_header_names_journal_bibliographies_and_figures(tmp_path):
     assert [path.name for path in paths.bibliographies] == ['a.bib', 'b.bib']
     assert paths.figures == (('img/plot.svg', tmp_path / 'img' / 'plot.svg'),)
     assert paths.staged('img/plot.svg') == 'figures/plot.svg'
-    assert paths.output == tmp_path / 'build' / 'applied-energy'
+    assert paths.output == tmp_path / 'build'
 
 
 @needs_pandoc

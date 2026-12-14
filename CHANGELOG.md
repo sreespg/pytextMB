@@ -2,6 +2,11 @@
 
 ## 1.3.0
 
+- **Output layout changed.** Outputs no longer go to `build/<template>/`.
+  `build/latex/` holds the LaTeX package and the PDF compiled in it
+  (`build/latex/<name>.pdf`), and `build/docx/` holds the Word copy
+  (`build/docx/<name>.docx`). `BuildResult.pdf` and `.docx` point there.
+
 - A project's own template folder is used by default. With no `template:` in
   the header and no `-t`, pytexMB uses the folder beside the manuscript (or
   its only subfolder) that holds `template.json`, and falls back to

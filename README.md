@@ -104,7 +104,7 @@ That is the whole script. It takes every command and flag the `pytexMB`
 command does, with no code of yours:
 
 ```
-python build.py             # PDF and Word copy, in build/iet-rpg/
+python build.py             # PDF and Word copy, in build/latex/ and build/docx/
 python build.py -f          # rebuild even if nothing changed
 python build.py pdf         # the PDF only
 python build.py clean       # delete build/
@@ -153,7 +153,7 @@ pytexMB works out everything else from the manuscript:
   (a folder beside the manuscript with a `template.json`; see
   [Your own template](#your-own-template)), else `applied-energy`.
 
-No folders need to be made: outputs go to `build/<template>/` beside the
+No folders need to be made: outputs go to `build/` beside the
 manuscript.
 
 ### A step of your own after the build
@@ -174,7 +174,7 @@ environment variables, so it needs no arguments of its own:
 | --- | --- |
 | `PYTEXMB_MANUSCRIPT` | the manuscript |
 | `PYTEXMB_TEMPLATE` | the template name |
-| `PYTEXMB_OUTPUT_DIR` | `build/<template>/` |
+| `PYTEXMB_OUTPUT_DIR` | `build/` |
 | `PYTEXMB_TEX`, `PYTEXMB_PDF`, `PYTEXMB_DOCX` | each output; empty if not built this time |
 
 A leading `python` runs with the same Python as pytexMB. If the command
@@ -239,10 +239,10 @@ cd examples/minimal
 pytexMB
 ```
 
-Outputs go to a subfolder per template, named after the manuscript:
-`build/applied-energy/note.pdf`, `note.docx`, and `latex/note.tex`. With
-`output_dir='out'` they go to `out/applied-energy/` instead, so outputs for
-different journals never overwrite each other.
+Outputs go to `build/` beside the manuscript, named after it:
+`build/latex/` holds the LaTeX package (`note.tex`, class files, figures)
+and the PDF compiled from it (`note.pdf`), and `build/docx/note.docx` is the
+Word copy. With `output_dir='out'` they go to `out/latex/` and `out/docx/`.
 
 ### File settings
 
@@ -365,7 +365,7 @@ omae2027/
 ```
 
 With no `template:` in the header and no `-t`, pytexMB uses that folder
-automatically (outputs go to `build/omae2027/`). Name it explicitly with
+automatically (outputs go to `build/`). Name it explicitly with
 `template: omae2027` or `-t omae2027`, which also picks between several
 folders. A folder without a local template falls back to `applied-energy`.
 The built-in `iet-rpg` and `uia-phd` templates remain available by name.

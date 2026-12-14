@@ -51,7 +51,7 @@ class FileSettings(_Group):
                                          # references.bib or the only .bib beside it
     class_dir: Optional[Path] = None     # a template's unshipped class files
     output_dir: Optional[Path] = None    # default: build/ beside the manuscript;
-                                         # each template writes to a subfolder
+                                         # it holds latex/ and docx/
     kind = 'file'
 
     def check(self, name, value):

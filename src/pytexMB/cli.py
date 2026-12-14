@@ -28,7 +28,7 @@ commands:
   pdf       build the journal-style PDF
   docx      build the Word review copy
   tex       generate the LaTeX package only
-  clean     remove build/ (every template's outputs), or the -o folder
+  clean     remove build/ (latex/ and docx/), or the -o folder
   rebuild   clear this template's outputs, then build the PDF and the DOCX
 
 setting up a machine:
@@ -46,7 +46,7 @@ after each build."""
 
 EPILOG = """\
 outputs (for paper.md and the default template):
-  build/applied-energy/paper.pdf, .../paper.docx, .../latex/paper.tex
+  build/latex/paper.pdf, build/latex/paper.tex, build/docx/paper.docx
 
 An output is rebuilt only when the content of its inputs (manuscript,
 references, templates, figures, this build code, or the tool versions)
@@ -87,7 +87,7 @@ def parse(argv, prog=None, preset=''):
     inputs.add_argument('--class-dir', metavar='DIR',
                         help="folder with a template's unshipped class files (Wiley's, for iet-rpg)")
     inputs.add_argument('-o', '--output-dir', metavar='DIR',
-                        help='output folder; each template writes to a subfolder (default: build/)')
+                        help='output folder, holding latex/ (package and PDF) and docx/ (default: build/)')
     parser.add_argument('-e', '--engine', help='LaTeX engine (default: $PANDOC_PDF_ENGINE or xelatex)')
     parser.add_argument('-f', '--force', action='store_true',
                         help='rebuild even when an output is current')

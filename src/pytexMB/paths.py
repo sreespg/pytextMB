@@ -103,8 +103,9 @@ class Paths:
             figures=tuple((match.group(2), (root / match.group(2)).resolve())
                           for match in FIGURE.finditer(text)),
             template=journal,
-            # One subfolder per template, so each journal's outputs coexist.
-            output=_resolve(output_dir, default_output(source)) / journal.name,
+            # build/latex/ holds the LaTeX package and its compiled PDF,
+            # build/docx/ the Word copy.
+            output=_resolve(output_dir, default_output(source)),
             after_build=header['after-build'],
         )
         paths.check(citation_keys(text))
@@ -159,9 +160,9 @@ class Paths:
     @property
     def docx_stage(self): return self.output / '.docx-stage'
     @property
-    def pdf_output(self): return self.output / f'{self.name}.pdf'
+    def pdf_output(self): return self.latex / f'{self.name}.pdf'
     @property
-    def docx_output(self): return self.output / f'{self.name}.docx'
+    def docx_output(self): return self.output / 'docx' / f'{self.name}.docx'
     @property
     def state(self): return self.output / '.build-state.json'
 

@@ -111,7 +111,7 @@ def run_after_build(paths, result):
 
 
 def clean(manuscript=None, *, output_dir=None, input_dir=None):
-    """Remove the output folder, holding every template's outputs: the
+    """Remove the output folder, holding the LaTeX package, PDF and Word copy: the
     output_dir setting, or build/ beside the manuscript."""
     files, _ = current(manuscript=manuscript, output_dir=output_dir, input_dir=input_dir)
     source = files.resolved('manuscript') or find_manuscript(files.input_dir or Path.cwd())

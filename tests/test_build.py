@@ -15,7 +15,7 @@ def test_example_builds_with_no_settings(example, monkeypatch, caplog):
     monkeypatch.chdir(example)
     result = pytexMB.build()
     assert result.pdf.is_file() and result.docx.is_file() and result.tex.is_file()
-    assert result.output_dir == example / 'build' / 'applied-energy'
+    assert result.output_dir == example / 'build'
     caplog.set_level(logging.INFO, logger='pytexMB')
     pytexMB.build()
     assert sum('Up to date' in message for message in caplog.messages) == 3
@@ -100,8 +100,8 @@ def test_long_glossary_fits_and_labels_keep_their_width(tmp_path):
 def test_cli_tex_only_then_clean(example, monkeypatch):
     monkeypatch.chdir(example)
     assert main(['tex', '-q']) == 0
-    output = example / 'build' / 'applied-energy'
-    assert (output / 'latex' / 'note.tex').is_file() and not (output / 'note.pdf').exists()
+    output = example / 'build'
+    assert (output / 'latex' / 'note.tex').is_file() and not (output / 'latex' / 'note.pdf').exists()
     assert main(['clean', '-q']) == 0
     assert not (example / 'build').exists()
 
@@ -132,9 +132,9 @@ def test_cli_leaves_unflagged_settings_alone(example, monkeypatch):
     monkeypatch.chdir(example)
     pytexMB.build_settings(pdf=False, word=False)
     assert main(['-q']) == 0
-    output = example / 'build' / 'applied-energy'
+    output = example / 'build'
     assert (output / 'latex' / 'note.tex').is_file()
-    assert not (output / 'note.pdf').exists() and not (output / 'note.docx').exists()
+    assert not (output / 'latex' / 'note.pdf').exists() and not (output / 'docx' / 'note.docx').exists()
 
 
 def script(folder, body):
@@ -165,10 +165,10 @@ def test_run_script_rejects_unknown_settings(tmp_path):
 def test_run_script_builds_beside_itself(example):
     path = script(example, "manuscript='note.md', word=False")
     assert run_script(path).returncode == 0
-    output = example / 'build' / 'applied-energy'
-    assert (output / 'note.pdf').is_file() and not (output / 'note.docx').exists()
+    output = example / 'build'
+    assert (output / 'latex' / 'note.pdf').is_file() and not (output / 'docx' / 'note.docx').exists()
     assert run_script(path, 'docx', '-q').returncode == 0
-    assert (output / 'note.docx').is_file()
+    assert (output / 'docx' / 'note.docx').is_file()
 
 
 @needs_latex
