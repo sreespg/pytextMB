@@ -14,17 +14,6 @@ citations. pytexMB turns it into:
 The PDF and the Word copy are both made from the same generated LaTeX, so
 they always agree.
 
-## Journal templates
-
-| Name | Journal | Layout | References |
-| --- | --- | --- | --- |
-| `applied-energy` (default) | Applied Energy (Elsevier) | Elsevier CAS class, two columns | Elsevier Vancouver, numbered |
-| `iet-rpg` | IET Renewable Power Generation (Wiley) | Wiley NJD v5 class, two columns, EB Garamond | IET, numbered |
-| `uia-phd` | PhD thesis, University of Agder | UiA thesis template V3 (2026), `extbook`, chapters | IEEE, numbered |
-
-The Elsevier class ships with pytexMB. Wiley's class and UiA's thesis
-header files do not; see [Wiley class files](#wiley-class-files-for-iet-rpg)
-and [UiA thesis files](#uia-thesis-files-for-uia-phd).
 
 ## Install
 
@@ -68,19 +57,6 @@ ok  applied-energy  ready
 --  iet-rpg         needs the Wiley NJD v5 class: run `pytexMB install-files iet-rpg <download.zip or folder>`
 ```
 
-The Wiley and UiA files cannot be shipped with pytexMB. Download them once
-per machine and install them straight from the download, a `.zip` or an
-unpacked folder:
-
-```
-pytexMB install-files iet-rpg ~/Downloads/wiley-njd-v5.zip
-pytexMB install-files uia-phd ~/Downloads/uia-thesis.zip
-```
-
-The files may sit anywhere inside the download. They are copied to
-`~/.local/share/pytexMB/`, where every build finds them, in every
-environment. From Python: `pytexMB.check()` and
-`pytexMB.install_files('iet-rpg', '~/Downloads/wiley-njd-v5.zip')`.
 
 ## Use
 
@@ -348,28 +324,6 @@ ignored.
 `abstract` and `keywords` are optional; the templates leave out what is
 missing.
 
-## Your own template
-
-`applied-energy` is the default, but a project can bring its own journal or
-conference template as a folder next to the manuscript:
-
-```
-paper.md
-omae2027/
-    template.json     # {"title": ..., "latex": "template.tex", "csl": "asme.csl",
-                      #  "engine": "pdflatex", "files": ["asmeconf.cls"]}
-    template.tex      # a Pandoc LaTeX template; $body$ sits between the
-                      # % pytexMB:body-start and % pytexMB:body-end markers
-    asme.csl
-    asmeconf.cls
-```
-
-With no `template:` in the header and no `-t`, pytexMB uses that folder
-automatically (outputs go to `build/`). Name it explicitly with
-`template: omae2027` or `-t omae2027`, which also picks between several
-folders. A folder without a local template falls back to `applied-energy`.
-The built-in `iet-rpg` and `uia-phd` templates remain available by name.
-
 ## Wiley class files (for iet-rpg)
 
 Wiley's NJD v5 class is "copyright by Wiley, all rights reserved" and comes
@@ -392,71 +346,6 @@ The class also needs the free LaTeX packages `ebgaramond`, `algorithms`, and
 `algorithmicx` (Debian/Ubuntu: `texlive-fonts-extra`, `texlive-science`).
 It is tested with TeX Live 2023 and XeLaTeX.
 
-## UiA thesis files (for uia-phd)
-
-The `uia-phd` template follows the structure of the University of Agder's
-official thesis template: UiA front pages; preface, acknowledgements,
-abstract, and publications; contents and lists of figures and tables;
-automatically numbered chapters (one per `#` heading); bibliography. It
-builds with pdfLaTeX, as UiA's template does.
-
-The UiA layout itself lives in UiA's `header/` files, so use your own copy
-of the template:
-
-1. On Overleaf, open
-   [PhD Thesis Template, University of Agder (UiA) 2026](https://www.overleaf.com/latex/templates/phd-thesis-template-university-of-agder-uia-2026/gghyfkchxxzw)
-   with **Open as Template**.
-2. Fill in `header/information.tex`; the front pages are built from it.
-3. **Menu > Download > Source**, then
-   `pytexMB install-files uia-phd <the downloaded .zip>`.
-
-pytexMB copies that folder into the LaTeX package, leaving out `thesis.tex`,
-`chapters/`, and `appendix/`, which the Markdown replaces. It looks in
-`class_dir=` / `--class-dir`, then `$UIA_THESIS_DIR`, then
-`~/.local/share/pytexMB/uia-phd/`.
-
-The thesis front matter comes from the YAML header:
-
-```yaml
-preface: |
-  ...
-acknowledgements: |
-  ...
-abstract: |
-  ...
-publications: |
-  1. First paper ...
-```
-
-Write chapter headings without numbers (`# Introduction`); LaTeX numbers
-them.
-
-## Adding a journal
-
-A template is a folder containing:
-
-- `template.json`: title, LaTeX template, CSL file, files to ship with the
-  `.tex`, and optionally files that must come from elsewhere (see
-  `templates/iet-rpg/template.json`, or `templates/uia-phd/template.json`
-  for a whole project folder), a default `engine`, extra `pandoc_args`,
-  and `fonts` the template prefers, which `pytexMB check` reports on;
-- `template.tex`: a Pandoc LaTeX template. Put these two lines around
-  `$body$` so the Word copy can find the manuscript:
-
-  ```
-  % pytexMB:body-start
-  $body$
-  % pytexMB:body-end
-  ```
-
-  It must also define an `abbreviationsbox` environment for the glossary,
-  which arrives as a `tabularx` table, so load `tabularx`;
-- a CSL style, for example from the
-  [CSL styles repository](https://github.com/citation-style-language/styles).
-  Use a numeric style.
-
-Pass the folder as `template=` / `-t`, or add it to `src/pytexMB/templates/`
-to make it built in.
 
 ## Development
 
@@ -480,6 +369,3 @@ release as `v<version>` so it can be pinned. Changes are listed in
   Public License, unmodified from the CAS bundle v2.4.
 - CSL styles (`*.csl`): Creative Commons BY-SA 3.0, from the Citation Style
   Language project.
-- The `uia-phd` template follows the UiA doctoral thesis template by
-  UiA-Universitetsbiblioteket and UiAdoc (CC BY 4.0); UiA's own files are
-  not included.
