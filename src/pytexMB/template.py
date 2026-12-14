@@ -28,6 +28,23 @@ def available():
             for folder in sorted(BUILTIN.iterdir()) if (folder / 'template.json').is_file()}
 
 
+def local_template(root):
+    """The template folder that belongs to a project: `root` itself if it
+    holds template.json, else its only subfolder that does. None if there is
+    none; an error if several compete (name one with `template:`)."""
+    root = Path(root)
+    if (root / 'template.json').is_file():
+        return root
+    found = sorted(folder for folder in root.iterdir()
+                   if folder.is_dir() and not folder.name.startswith(('.', '_'))
+                   and (folder / 'template.json').is_file())
+    if len(found) > 1:
+        raise BuildError(f'Several template folders in {root}: '
+                         + ', '.join(folder.name for folder in found)
+                         + '. Name one with `template:` in the header or -t.')
+    return found[0] if found else None
+
+
 def manifest(name):
     """A built-in template's template.json."""
     if name not in available():
@@ -48,10 +65,21 @@ class Template:
     pandoc_args: tuple = ()      # extra Pandoc options, e.g. chapter headings
 
     @classmethod
-    def load(cls, spec=None, class_dir=None):
-        """`spec` is a built-in template name or a template folder."""
+    def load(cls, spec=None, class_dir=None, root=None):
+        """`spec` is a built-in template name or a template folder (a relative
+        folder is looked for beside the manuscript, `root`, then in the current
+        folder). Without `spec`, the project's own template folder is used if
+        it has one, else the default, applied-energy."""
+        if not spec and root is not None:
+            spec = local_template(root)
         spec = spec or DEFAULT
-        folder = BUILTIN / spec if (BUILTIN / spec / 'template.json').is_file() else Path(spec).expanduser().resolve()
+        if (BUILTIN / str(spec) / 'template.json').is_file():
+            folder = BUILTIN / str(spec)
+        else:
+            folder = Path(spec).expanduser()
+            if root is not None and not folder.is_absolute() and (Path(root) / folder / 'template.json').is_file():
+                folder = Path(root) / folder
+            folder = folder.resolve()
         manifest_path = folder / 'template.json'
         if not manifest_path.is_file():
             raise BuildError(f'Unknown template {spec!r}; built-in templates: '

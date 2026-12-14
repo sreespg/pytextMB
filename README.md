@@ -149,7 +149,9 @@ pytexMB works out everything else from the manuscript:
   to the manuscript), else `references.bib` beside it, else the only `.bib`
   file beside it. A manuscript that cites nothing needs none.
 - **Figures**: the files its image lines name, in any folder.
-- **Journal**: the header's `template:`, else `applied-energy`.
+- **Journal**: the header's `template:`, else a template folder in the project
+  (a folder beside the manuscript with a `template.json`; see
+  [Your own template](#your-own-template)), else `applied-energy`.
 
 No folders need to be made: outputs go to `build/<template>/` beside the
 manuscript.
@@ -256,7 +258,7 @@ different journals never overwrite each other.
 
 | Setting | Command line | Default |
 | --- | --- | --- |
-| `template` | `-t` | the header's `template:`, else `applied-energy`; a name or a template folder |
+| `template` | `-t` | the header's `template:`, else a template folder in the project, else `applied-energy`; a name or a template folder |
 | `pdf` | `pdf`, `docx`, `tex`, `all` | `True` |
 | `word` | (same) | `True` |
 | `engine` | `-e` | `xelatex` (or `$PANDOC_PDF_ENGINE`) |
@@ -345,6 +347,28 @@ ignored.
 
 `abstract` and `keywords` are optional; the templates leave out what is
 missing.
+
+## Your own template
+
+`applied-energy` is the default, but a project can bring its own journal or
+conference template as a folder next to the manuscript:
+
+```
+paper.md
+omae2027/
+    template.json     # {"title": ..., "latex": "template.tex", "csl": "asme.csl",
+                      #  "engine": "pdflatex", "files": ["asmeconf.cls"]}
+    template.tex      # a Pandoc LaTeX template; $body$ sits between the
+                      # % pytexMB:body-start and % pytexMB:body-end markers
+    asme.csl
+    asmeconf.cls
+```
+
+With no `template:` in the header and no `-t`, pytexMB uses that folder
+automatically (outputs go to `build/omae2027/`). Name it explicitly with
+`template: omae2027` or `-t omae2027`, which also picks between several
+folders. A folder without a local template falls back to `applied-energy`.
+The built-in `iet-rpg` and `uia-phd` templates remain available by name.
 
 ## Wiley class files (for iet-rpg)
 

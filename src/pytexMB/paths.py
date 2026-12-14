@@ -93,8 +93,9 @@ class Paths:
             raise BuildError(f'Manuscript must be a Markdown (.md) file: {source}')
         root = source.parent
         header = read_header(source)
-        # An explicit choice wins over the header, which wins over the default.
-        journal = Template.load(template or header['template'], class_dir)
+        # An explicit choice wins over the header, which wins over a template
+        # folder in the project, which wins over the default.
+        journal = Template.load(template or header['template'], class_dir, root)
         text = source.read_text(encoding='utf-8')
         paths = cls(
             source=source,

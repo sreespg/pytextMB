@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+- A project's own template folder is used by default. With no `template:` in
+  the header and no `-t`, pytexMB uses the folder beside the manuscript (or
+  its only subfolder) that holds `template.json`, and falls back to
+  `applied-energy` only if there is none. Several such folders is an error
+  that asks for `template:`.
+- A relative template folder (`template: omae2027`) is found beside the
+  manuscript first, then in the current folder.
+
 ## 1.2.6
 
 - Figures take an optional `scale`, as in `{#fig:name width=full scale=0.9}`,

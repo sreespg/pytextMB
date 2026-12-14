@@ -77,8 +77,9 @@ def parse(argv, prog=None, preset=''):
     inputs.add_argument('-i', '--input-dir', metavar='DIR',
                         help='folder that relative input paths start from (default: here)')
     inputs.add_argument('-t', '--template', metavar='NAME|DIR',
-                        help="journal template (default: the header's template:, else "
-                             'applied-energy; see --list-templates)')
+                        help="journal template (default: the header's template:, else a "
+                             "template folder in the project, else applied-energy; "
+                             'see --list-templates)')
     inputs.add_argument('--list-templates', action='store_true', help='list built-in templates and exit')
     inputs.add_argument('-b', '--bibliography', metavar='FILE',
                         help="BibTeX file (default: the header's bibliography:, else "

@@ -92,3 +92,25 @@ def test_clean_never_deletes_the_sources(tmp_path):
     with pytest.raises(BuildError, match='Refusing to delete'):
         pytexMB.clean(source, output_dir=tmp_path)
     assert source.is_file()
+
+
+def _own_template(folder):
+    import json
+    folder.mkdir()
+    write(folder / 'template.tex', '% pytexMB:body-start\n$body$\n% pytexMB:body-end\n')
+    write(folder / 'x.csl', 'x')
+    write(folder / 'template.json', json.dumps({'title': 'Own', 'latex': 'template.tex', 'csl': 'x.csl'}))
+
+
+def test_local_template_is_the_default(tmp_path):
+    from pytexMB.template import Template, local_template
+    assert local_template(tmp_path) is None
+    assert Template.load(None, None, tmp_path).name == 'applied-energy'
+    _own_template(tmp_path / 'mine')
+    assert Template.load(None, None, tmp_path).name == 'mine'
+    # a relative name is found beside the manuscript
+    assert Template.load('mine', None, tmp_path).folder == (tmp_path / 'mine').resolve()
+    _own_template(tmp_path / 'other')
+    with pytest.raises(BuildError, match='Several template folders'):
+        Template.load(None, None, tmp_path)
+    assert Template.load('other', None, tmp_path).name == 'other'
